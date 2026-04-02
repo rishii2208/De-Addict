@@ -1,0 +1,919 @@
+============================= test session starts ==============================
+collecting ... collected 152 items
+
+tests/test_bibliography.py::TestBibliographyFormatterInit::test_can_instantiate FAILED [  0%]
+tests/test_bibliography.py::TestFormat::test_apa_contains_authors_year_title_journal FAILED [  1%]
+tests/test_bibliography.py::TestFormat::test_mla_contains_authors_title_journal_year FAILED [  1%]
+tests/test_bibliography.py::TestFormat::test_ieee_contains_number_authors_title_journal_year FAILED [  2%]
+tests/test_bibliography.py::TestFormat::test_ieee_default_number_is_1 FAILED [  3%]
+tests/test_bibliography.py::TestFormat::test_returns_string FAILED       [  3%]
+tests/test_bibliography.py::TestFormat::test_apa_format_structure FAILED [  4%]
+tests/test_bibliography.py::TestFormat::test_mla_title_in_quotes FAILED  [  5%]
+tests/test_bibliography.py::TestFormat::test_ieee_title_in_quotes FAILED [  5%]
+tests/test_bibliography.py::TestExportBibliography::test_writes_file FAILED [  6%]
+tests/test_bibliography.py::TestExportBibliography::test_returns_string FAILED [  7%]
+tests/test_bibliography.py::TestExportBibliography::test_file_content_matches_return_value FAILED [  7%]
+tests/test_bibliography.py::TestExportBibliography::test_multiple_papers_produce_multiple_lines FAILED [  8%]
+tests/test_bibliography.py::TestExportBibliography::test_ieee_sequential_numbering FAILED [  9%]
+tests/test_citation_network.py::TestCitationNetworkInit::test_builds_without_error FAILED [  9%]
+tests/test_citation_network.py::TestCitationNetworkInit::test_single_paper FAILED [ 10%]
+tests/test_citation_network.py::TestGetGraph::test_returns_digraph FAILED [ 11%]
+tests/test_citation_network.py::TestGetGraph::test_nodes_are_paper_ids FAILED [ 11%]
+tests/test_citation_network.py::TestGetGraph::test_nodes_have_label_attribute FAILED [ 12%]
+tests/test_citation_network.py::TestGetGraph::test_label_is_truncated_to_30_chars FAILED [ 13%]
+tests/test_citation_network.py::TestGetGraph::test_citation_edge_created_when_title_in_text FAILED [ 13%]
+tests/test_citation_network.py::TestGetGraph::test_no_self_citation_edge FAILED [ 14%]
+tests/test_citation_network.py::TestGetGraph::test_no_edge_when_titles_unrelated FAILED [ 15%]
+tests/test_citation_network.py::TestGetCitationsForPaper::test_returns_dict_with_cites_and_cited_by FAILED [ 15%]
+tests/test_citation_network.py::TestGetCitationsForPaper::test_cites_is_list FAILED [ 16%]
+tests/test_citation_network.py::TestGetCitationsForPaper::test_cited_by_is_list FAILED [ 17%]
+tests/test_citation_network.py::TestGetCitationsForPaper::test_citation_reflected_in_results FAILED [ 17%]
+tests/test_database.py::TestDatabaseManagerInit::test_creates_papers_table FAILED [ 18%]
+tests/test_database.py::TestDatabaseManagerInit::test_creates_tags_table FAILED [ 19%]
+tests/test_database.py::TestDatabaseManagerInit::test_creates_paper_tags_table FAILED [ 19%]
+tests/test_database.py::TestDatabaseManagerInit::test_creates_annotations_table FAILED [ 20%]
+tests/test_database.py::TestDatabaseManagerInit::test_creates_fts_table FAILED [ 21%]
+tests/test_database.py::TestDatabaseManagerInit::test_accepts_db_path_string FAILED [ 21%]
+tests/test_database.py::TestAddPaper::test_returns_integer_id FAILED     [ 22%]
+tests/test_database.py::TestAddPaper::test_paper_retrievable_after_add FAILED [ 23%]
+tests/test_database.py::TestAddPaper::test_date_added_is_set FAILED      [ 23%]
+tests/test_database.py::TestAddPaper::test_default_reading_status_is_unread FAILED [ 24%]
+tests/test_database.py::TestAddPaper::test_default_priority_is_zero FAILED [ 25%]
+tests/test_database.py::TestAddPaper::test_multiple_papers_get_unique_ids FAILED [ 25%]
+tests/test_database.py::TestGetPaper::test_returns_dict_for_existing_paper FAILED [ 26%]
+tests/test_database.py::TestGetPaper::test_returns_none_for_nonexistent_paper FAILED [ 26%]
+tests/test_database.py::TestGetPaper::test_paper_dict_has_expected_keys FAILED [ 27%]
+tests/test_database.py::TestGetAllPapers::test_returns_list FAILED       [ 28%]
+tests/test_database.py::TestGetAllPapers::test_empty_db_returns_empty_list FAILED [ 28%]
+tests/test_database.py::TestGetAllPapers::test_returns_all_inserted_papers FAILED [ 29%]
+tests/test_database.py::TestGetAllPapers::test_ordered_by_date_added_descending FAILED [ 30%]
+tests/test_database.py::TestUpdatePaper::test_returns_true_on_success FAILED [ 30%]
+tests/test_database.py::TestUpdatePaper::test_returns_false_for_nonexistent FAILED [ 31%]
+tests/test_database.py::TestUpdatePaper::test_updates_title FAILED       [ 32%]
+tests/test_database.py::TestUpdatePaper::test_updates_reading_status FAILED [ 32%]
+tests/test_database.py::TestUpdatePaper::test_updates_priority FAILED    [ 33%]
+tests/test_database.py::TestUpdatePaper::test_updates_multiple_fields FAILED [ 34%]
+tests/test_database.py::TestUpdatePaper::test_fts_updated_after_title_change FAILED [ 34%]
+tests/test_database.py::TestDeletePaper::test_returns_true_on_deletion FAILED [ 35%]
+tests/test_database.py::TestDeletePaper::test_returns_false_for_nonexistent FAILED [ 36%]
+tests/test_database.py::TestDeletePaper::test_paper_not_retrievable_after_delete FAILED [ 36%]
+tests/test_database.py::TestDeletePaper::test_deletes_associated_annotations FAILED [ 37%]
+tests/test_database.py::TestDeletePaper::test_deletes_associated_tag_links FAILED [ 38%]
+tests/test_database.py::TestSearchPapers::test_returns_list FAILED       [ 38%]
+tests/test_database.py::TestSearchPapers::test_finds_paper_by_title_keyword FAILED [ 39%]
+tests/test_database.py::TestSearchPapers::test_finds_paper_by_fulltext_keyword FAILED [ 40%]
+tests/test_database.py::TestSearchPapers::test_result_has_required_keys FAILED [ 40%]
+tests/test_database.py::TestSearchPapers::test_no_results_for_unrelated_query FAILED [ 41%]
+tests/test_database.py::TestSearchPapers::test_annotation_search_finds_paper FAILED [ 42%]
+tests/test_database.py::TestSearchPapers::test_deduplicates_fts_and_annotation_matches FAILED [ 42%]
+tests/test_database.py::TestSearchPapers::test_annotation_only_match_has_rank_zero FAILED [ 43%]
+tests/test_database.py::TestAddTag::test_returns_integer_id FAILED       [ 44%]
+tests/test_database.py::TestAddTag::test_same_name_returns_same_id FAILED [ 44%]
+tests/test_database.py::TestAddTag::test_different_names_return_different_ids FAILED [ 45%]
+tests/test_database.py::TestAddTagToPaper::test_returns_true_on_new_association FAILED [ 46%]
+tests/test_database.py::TestAddTagToPaper::test_returns_false_on_duplicate_association FAILED [ 46%]
+tests/test_database.py::TestRemoveTagFromPaper::test_returns_true_on_removal FAILED [ 47%]
+tests/test_database.py::TestRemoveTagFromPaper::test_returns_false_when_not_associated FAILED [ 48%]
+tests/test_database.py::TestGetPapersByTag::test_returns_matching_papers FAILED [ 48%]
+tests/test_database.py::TestGetPapersByTag::test_returns_empty_for_unused_tag FAILED [ 49%]
+tests/test_database.py::TestGetTagsForPaper::test_returns_list_of_dicts FAILED [ 50%]
+tests/test_database.py::TestGetTagsForPaper::test_returns_empty_for_untagged_paper FAILED [ 50%]
+tests/test_database.py::TestGetAllTags::test_returns_empty_initially FAILED [ 51%]
+tests/test_database.py::TestGetAllTags::test_returns_all_tags FAILED     [ 51%]
+tests/test_database.py::TestGetAllTags::test_ordered_by_name_ascending FAILED [ 52%]
+tests/test_database.py::TestAddAnnotation::test_returns_integer_id FAILED [ 53%]
+tests/test_database.py::TestAddAnnotation::test_annotation_retrievable FAILED [ 53%]
+tests/test_database.py::TestAddAnnotation::test_date_created_is_set FAILED [ 54%]
+tests/test_database.py::TestAddAnnotation::test_empty_note_accepted FAILED [ 55%]
+tests/test_database.py::TestGetAnnotationsForPaper::test_returns_empty_when_none FAILED [ 55%]
+tests/test_database.py::TestGetAnnotationsForPaper::test_ordered_by_page_number FAILED [ 56%]
+tests/test_database.py::TestUpdateAnnotation::test_returns_true_on_success FAILED [ 57%]
+tests/test_database.py::TestUpdateAnnotation::test_returns_false_for_nonexistent FAILED [ 57%]
+tests/test_database.py::TestUpdateAnnotation::test_updates_excerpt FAILED [ 58%]
+tests/test_database.py::TestUpdateAnnotation::test_updates_note FAILED   [ 59%]
+tests/test_database.py::TestUpdateAnnotation::test_updates_page_number FAILED [ 59%]
+tests/test_database.py::TestDeleteAnnotation::test_returns_true_on_deletion FAILED [ 60%]
+tests/test_database.py::TestDeleteAnnotation::test_returns_false_for_nonexistent FAILED [ 61%]
+tests/test_database.py::TestDeleteAnnotation::test_annotation_gone_after_delete FAILED [ 61%]
+tests/test_database.py::TestGetReadingQueue::test_returns_list FAILED    [ 62%]
+tests/test_database.py::TestGetReadingQueue::test_includes_unread_papers FAILED [ 63%]
+tests/test_database.py::TestGetReadingQueue::test_includes_in_progress_papers FAILED [ 63%]
+tests/test_database.py::TestGetReadingQueue::test_excludes_completed_papers FAILED [ 64%]
+tests/test_database.py::TestGetReadingQueue::test_ordered_by_priority_desc_then_date_asc FAILED [ 65%]
+tests/test_duplicate_detector.py::TestDuplicateDetectorInit::test_can_instantiate FAILED [ 65%]
+tests/test_duplicate_detector.py::TestFindDuplicates::test_returns_list FAILED [ 66%]
+tests/test_duplicate_detector.py::TestFindDuplicates::test_no_duplicates_for_unique_papers FAILED [ 67%]
+tests/test_duplicate_detector.py::TestFindDuplicates::test_exact_duplicates_by_hash FAILED [ 67%]
+tests/test_duplicate_detector.py::TestFindDuplicates::test_near_duplicates_by_similarity FAILED [ 68%]
+tests/test_duplicate_detector.py::TestFindDuplicates::test_groups_contain_paper_ids FAILED [ 69%]
+tests/test_duplicate_detector.py::TestFindDuplicates::test_connected_components_grouping FAILED [ 69%]
+tests/test_duplicate_detector.py::TestFindDuplicates::test_empty_input FAILED [ 70%]
+tests/test_duplicate_detector.py::TestFindDuplicates::test_single_paper_no_duplicates FAILED [ 71%]
+tests/test_main_window.py::TestMainWindow::test_inherits_qmainwindow FAILED [ 71%]
+tests/test_main_window.py::TestMainWindow::test_window_title FAILED      [ 72%]
+tests/test_main_window.py::TestMainWindow::test_minimum_size FAILED      [ 73%]
+tests/test_main_window.py::TestMainWindow::test_has_sidebar FAILED       [ 73%]
+tests/test_main_window.py::TestMainWindow::test_sidebar_has_navigation_items FAILED [ 74%]
+tests/test_main_window.py::TestMainWindow::test_has_stacked_widget FAILED [ 75%]
+tests/test_main_window.py::TestMainWindow::test_stacked_widget_has_multiple_views FAILED [ 75%]
+tests/test_main_window.py::TestMainWindow::test_default_db_path_parameter FAILED [ 76%]
+tests/test_main_window.py::TestMainWindow::test_database_manager_initialized FAILED [ 76%]
+tests/test_pdf_extractor.py::TestComputeFileHash::test_returns_string FAILED [ 77%]
+tests/test_pdf_extractor.py::TestComputeFileHash::test_returns_hex_digest FAILED [ 78%]
+tests/test_pdf_extractor.py::TestComputeFileHash::test_same_content_same_hash FAILED [ 78%]
+tests/test_pdf_extractor.py::TestComputeFileHash::test_different_content_different_hash FAILED [ 79%]
+tests/test_pdf_extractor.py::TestComputeFileHash::test_matches_known_sha256 FAILED [ 80%]
+tests/test_pdf_extractor.py::TestExtractTextFromPdf::test_returns_dict FAILED [ 80%]
+tests/test_pdf_extractor.py::TestExtractTextFromPdf::test_has_required_keys FAILED [ 81%]
+tests/test_pdf_extractor.py::TestExtractTextFromPdf::test_full_text_is_string FAILED [ 82%]
+tests/test_pdf_extractor.py::TestExtractTextFromPdf::test_page_texts_is_list FAILED [ 82%]
+tests/test_pdf_extractor.py::TestExtractTextFromPdf::test_num_pages_matches_page_texts_length FAILED [ 83%]
+tests/test_pdf_extractor.py::TestExtractTextFromPdf::test_extracts_text_content FAILED [ 84%]
+tests/test_pdf_extractor.py::TestExtractTextFromPdf::test_correct_page_count FAILED [ 84%]
+tests/test_review_generator.py::TestGenerateLiteratureReview::test_returns_string FAILED [ 85%]
+tests/test_review_generator.py::TestGenerateLiteratureReview::test_writes_file FAILED [ 86%]
+tests/test_review_generator.py::TestGenerateLiteratureReview::test_file_content_matches_return FAILED [ 86%]
+tests/test_review_generator.py::TestGenerateLiteratureReview::test_untagged_papers_under_untagged_heading FAILED [ 87%]
+tests/test_review_generator.py::TestGenerateLiteratureReview::test_tagged_papers_under_tag_heading FAILED [ 88%]
+tests/test_review_generator.py::TestGenerateLiteratureReview::test_multi_tagged_paper_appears_in_each_section FAILED [ 88%]
+tests/test_review_generator.py::TestGenerateLiteratureReview::test_annotations_sorted_by_year_within_group FAILED [ 89%]
+tests/test_review_generator.py::TestGenerateLiteratureReview::test_bullet_format_contains_excerpt_author_year_page FAILED [ 90%]
+tests/test_review_generator.py::TestGenerateLiteratureReview::test_markdown_headings_present FAILED [ 90%]
+tests/test_review_generator.py::TestGenerateLiteratureReview::test_empty_annotations FAILED [ 91%]
+tests/test_review_generator.py::TestGenerateLiteratureReview::test_note_included_when_present FAILED [ 92%]
+tests/test_review_generator.py::TestGenerateLiteratureReview::test_empty_note_handled FAILED [ 92%]
+tests/test_topic_clustering.py::TestTopicClustererInit::test_default_n_clusters FAILED [ 93%]
+tests/test_topic_clustering.py::TestTopicClustererInit::test_custom_n_clusters FAILED [ 94%]
+tests/test_topic_clustering.py::TestFit::test_returns_dict FAILED        [ 94%]
+tests/test_topic_clustering.py::TestFit::test_all_papers_assigned FAILED [ 95%]
+tests/test_topic_clustering.py::TestFit::test_cluster_ids_are_integers FAILED [ 96%]
+tests/test_topic_clustering.py::TestFit::test_paper_ids_in_lists FAILED  [ 96%]
+tests/test_topic_clustering.py::TestFit::test_number_of_clusters FAILED  [ 97%]
+tests/test_topic_clustering.py::TestGetClusterKeywords::test_raises_before_fit FAILED [ 98%]
+tests/test_topic_clustering.py::TestGetClusterKeywords::test_returns_list_of_strings FAILED [ 98%]
+tests/test_topic_clustering.py::TestGetClusterKeywords::test_returns_five_keywords FAILED [ 99%]
+tests/test_topic_clustering.py::TestGetClusterKeywords::test_keywords_differ_between_clusters FAILED [100%]
+
+=================================== FAILURES ===================================
+______________ TestBibliographyFormatterInit.test_can_instantiate ______________
+tests/test_bibliography.py:18: in test_can_instantiate
+    bf = BibliographyFormatter()
+E   TypeError: 'NoneType' object is not callable
+___________ TestFormat.test_apa_contains_authors_year_title_journal ____________
+tests/test_bibliography.py:34: in test_apa_contains_authors_year_title_journal
+    formatter = BibliographyFormatter()
+E   TypeError: 'NoneType' object is not callable
+___________ TestFormat.test_mla_contains_authors_title_journal_year ____________
+tests/test_bibliography.py:43: in test_mla_contains_authors_title_journal_year
+    formatter = BibliographyFormatter()
+E   TypeError: 'NoneType' object is not callable
+_______ TestFormat.test_ieee_contains_number_authors_title_journal_year ________
+tests/test_bibliography.py:52: in test_ieee_contains_number_authors_title_journal_year
+    formatter = BibliographyFormatter()
+E   TypeError: 'NoneType' object is not callable
+___________________ TestFormat.test_ieee_default_number_is_1 ___________________
+tests/test_bibliography.py:62: in test_ieee_default_number_is_1
+    formatter = BibliographyFormatter()
+E   TypeError: 'NoneType' object is not callable
+________________________ TestFormat.test_returns_string ________________________
+tests/test_bibliography.py:68: in test_returns_string
+    formatter = BibliographyFormatter()
+E   TypeError: 'NoneType' object is not callable
+_____________________ TestFormat.test_apa_format_structure _____________________
+tests/test_bibliography.py:74: in test_apa_format_structure
+    formatter = BibliographyFormatter()
+E   TypeError: 'NoneType' object is not callable
+_____________________ TestFormat.test_mla_title_in_quotes ______________________
+tests/test_bibliography.py:80: in test_mla_title_in_quotes
+    formatter = BibliographyFormatter()
+E   TypeError: 'NoneType' object is not callable
+_____________________ TestFormat.test_ieee_title_in_quotes _____________________
+tests/test_bibliography.py:86: in test_ieee_title_in_quotes
+    formatter = BibliographyFormatter()
+E   TypeError: 'NoneType' object is not callable
+___________________ TestExportBibliography.test_writes_file ____________________
+tests/test_bibliography.py:104: in test_writes_file
+    formatter = BibliographyFormatter()
+E   TypeError: 'NoneType' object is not callable
+__________________ TestExportBibliography.test_returns_string __________________
+tests/test_bibliography.py:111: in test_returns_string
+    formatter = BibliographyFormatter()
+E   TypeError: 'NoneType' object is not callable
+________ TestExportBibliography.test_file_content_matches_return_value _________
+tests/test_bibliography.py:118: in test_file_content_matches_return_value
+    formatter = BibliographyFormatter()
+E   TypeError: 'NoneType' object is not callable
+______ TestExportBibliography.test_multiple_papers_produce_multiple_lines ______
+tests/test_bibliography.py:127: in test_multiple_papers_produce_multiple_lines
+    formatter = BibliographyFormatter()
+E   TypeError: 'NoneType' object is not callable
+____________ TestExportBibliography.test_ieee_sequential_numbering _____________
+tests/test_bibliography.py:138: in test_ieee_sequential_numbering
+    formatter = BibliographyFormatter()
+E   TypeError: 'NoneType' object is not callable
+______________ TestCitationNetworkInit.test_builds_without_error _______________
+tests/test_citation_network.py:45: in test_builds_without_error
+    cn = CitationNetwork(papers_no_citation)
+E   TypeError: 'NoneType' object is not callable
+__________________ TestCitationNetworkInit.test_single_paper ___________________
+tests/test_citation_network.py:49: in test_single_paper
+    cn = CitationNetwork([{"id": 1, "title": "Solo", "full_text": "text"}])
+E   TypeError: 'NoneType' object is not callable
+______________________ TestGetGraph.test_returns_digraph _______________________
+tests/test_citation_network.py:58: in test_returns_digraph
+    cn = CitationNetwork(papers_no_citation)
+E   TypeError: 'NoneType' object is not callable
+____________________ TestGetGraph.test_nodes_are_paper_ids _____________________
+tests/test_citation_network.py:63: in test_nodes_are_paper_ids
+    cn = CitationNetwork(papers_no_citation)
+E   TypeError: 'NoneType' object is not callable
+_________________ TestGetGraph.test_nodes_have_label_attribute _________________
+tests/test_citation_network.py:69: in test_nodes_have_label_attribute
+    cn = CitationNetwork(papers_no_citation)
+E   TypeError: 'NoneType' object is not callable
+_______________ TestGetGraph.test_label_is_truncated_to_30_chars _______________
+tests/test_citation_network.py:77: in test_label_is_truncated_to_30_chars
+    cn = CitationNetwork(papers)
+E   TypeError: 'NoneType' object is not callable
+__________ TestGetGraph.test_citation_edge_created_when_title_in_text __________
+tests/test_citation_network.py:88: in test_citation_edge_created_when_title_in_text
+    cn = CitationNetwork(papers)
+E   TypeError: 'NoneType' object is not callable
+___________________ TestGetGraph.test_no_self_citation_edge ____________________
+tests/test_citation_network.py:94: in test_no_self_citation_edge
+    cn = CitationNetwork(papers)
+E   TypeError: 'NoneType' object is not callable
+_______________ TestGetGraph.test_no_edge_when_titles_unrelated ________________
+tests/test_citation_network.py:99: in test_no_edge_when_titles_unrelated
+    cn = CitationNetwork(papers_no_citation)
+E   TypeError: 'NoneType' object is not callable
+______ TestGetCitationsForPaper.test_returns_dict_with_cites_and_cited_by ______
+tests/test_citation_network.py:109: in test_returns_dict_with_cites_and_cited_by
+    cn = CitationNetwork(papers_no_citation)
+E   TypeError: 'NoneType' object is not callable
+_________________ TestGetCitationsForPaper.test_cites_is_list __________________
+tests/test_citation_network.py:115: in test_cites_is_list
+    cn = CitationNetwork(papers_no_citation)
+E   TypeError: 'NoneType' object is not callable
+________________ TestGetCitationsForPaper.test_cited_by_is_list ________________
+tests/test_citation_network.py:120: in test_cited_by_is_list
+    cn = CitationNetwork(papers_no_citation)
+E   TypeError: 'NoneType' object is not callable
+_________ TestGetCitationsForPaper.test_citation_reflected_in_results __________
+tests/test_citation_network.py:130: in test_citation_reflected_in_results
+    cn = CitationNetwork(papers)
+E   TypeError: 'NoneType' object is not callable
+______________ TestDatabaseManagerInit.test_creates_papers_table _______________
+tests/test_database.py:29: in test_creates_papers_table
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_______________ TestDatabaseManagerInit.test_creates_tags_table ________________
+tests/test_database.py:36: in test_creates_tags_table
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+____________ TestDatabaseManagerInit.test_creates_paper_tags_table _____________
+tests/test_database.py:43: in test_creates_paper_tags_table
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+____________ TestDatabaseManagerInit.test_creates_annotations_table ____________
+tests/test_database.py:50: in test_creates_annotations_table
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+________________ TestDatabaseManagerInit.test_creates_fts_table ________________
+tests/test_database.py:57: in test_creates_fts_table
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_____________ TestDatabaseManagerInit.test_accepts_db_path_string ______________
+tests/test_database.py:65: in test_accepts_db_path_string
+    db = DatabaseManager(path)
+E   TypeError: 'NoneType' object is not callable
+_____________________ TestAddPaper.test_returns_integer_id _____________________
+tests/test_database.py:74: in test_returns_integer_id
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+________________ TestAddPaper.test_paper_retrievable_after_add _________________
+tests/test_database.py:80: in test_paper_retrievable_after_add
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_____________________ TestAddPaper.test_date_added_is_set ______________________
+tests/test_database.py:90: in test_date_added_is_set
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________ TestAddPaper.test_default_reading_status_is_unread ______________
+tests/test_database.py:98: in test_default_reading_status_is_unread
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+__________________ TestAddPaper.test_default_priority_is_zero __________________
+tests/test_database.py:105: in test_default_priority_is_zero
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_______________ TestAddPaper.test_multiple_papers_get_unique_ids _______________
+tests/test_database.py:112: in test_multiple_papers_get_unique_ids
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________ TestGetPaper.test_returns_dict_for_existing_paper _______________
+tests/test_database.py:123: in test_returns_dict_for_existing_paper
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_____________ TestGetPaper.test_returns_none_for_nonexistent_paper _____________
+tests/test_database.py:130: in test_returns_none_for_nonexistent_paper
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+________________ TestGetPaper.test_paper_dict_has_expected_keys ________________
+tests/test_database.py:135: in test_paper_dict_has_expected_keys
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________________ TestGetAllPapers.test_returns_list ______________________
+tests/test_database.py:149: in test_returns_list
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________ TestGetAllPapers.test_empty_db_returns_empty_list _______________
+tests/test_database.py:155: in test_empty_db_returns_empty_list
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________ TestGetAllPapers.test_returns_all_inserted_papers _______________
+tests/test_database.py:160: in test_returns_all_inserted_papers
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+____________ TestGetAllPapers.test_ordered_by_date_added_descending ____________
+tests/test_database.py:168: in test_ordered_by_date_added_descending
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_________________ TestUpdatePaper.test_returns_true_on_success _________________
+tests/test_database.py:183: in test_returns_true_on_success
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________ TestUpdatePaper.test_returns_false_for_nonexistent ______________
+tests/test_database.py:189: in test_returns_false_for_nonexistent
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________________ TestUpdatePaper.test_updates_title ______________________
+tests/test_database.py:194: in test_updates_title
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_________________ TestUpdatePaper.test_updates_reading_status __________________
+tests/test_database.py:202: in test_updates_reading_status
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+____________________ TestUpdatePaper.test_updates_priority _____________________
+tests/test_database.py:210: in test_updates_priority
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_________________ TestUpdatePaper.test_updates_multiple_fields _________________
+tests/test_database.py:218: in test_updates_multiple_fields
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_____________ TestUpdatePaper.test_fts_updated_after_title_change ______________
+tests/test_database.py:228: in test_fts_updated_after_title_change
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+________________ TestDeletePaper.test_returns_true_on_deletion _________________
+tests/test_database.py:241: in test_returns_true_on_deletion
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________ TestDeletePaper.test_returns_false_for_nonexistent ______________
+tests/test_database.py:247: in test_returns_false_for_nonexistent
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+___________ TestDeletePaper.test_paper_not_retrievable_after_delete ____________
+tests/test_database.py:252: in test_paper_not_retrievable_after_delete
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_____________ TestDeletePaper.test_deletes_associated_annotations ______________
+tests/test_database.py:259: in test_deletes_associated_annotations
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________ TestDeletePaper.test_deletes_associated_tag_links _______________
+tests/test_database.py:267: in test_deletes_associated_tag_links
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________________ TestSearchPapers.test_returns_list ______________________
+tests/test_database.py:281: in test_returns_list
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________ TestSearchPapers.test_finds_paper_by_title_keyword ______________
+tests/test_database.py:288: in test_finds_paper_by_title_keyword
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+____________ TestSearchPapers.test_finds_paper_by_fulltext_keyword _____________
+tests/test_database.py:296: in test_finds_paper_by_fulltext_keyword
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+________________ TestSearchPapers.test_result_has_required_keys ________________
+tests/test_database.py:304: in test_result_has_required_keys
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_____________ TestSearchPapers.test_no_results_for_unrelated_query _____________
+tests/test_database.py:317: in test_no_results_for_unrelated_query
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_____________ TestSearchPapers.test_annotation_search_finds_paper ______________
+tests/test_database.py:324: in test_annotation_search_finds_paper
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+________ TestSearchPapers.test_deduplicates_fts_and_annotation_matches _________
+tests/test_database.py:333: in test_deduplicates_fts_and_annotation_matches
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+__________ TestSearchPapers.test_annotation_only_match_has_rank_zero ___________
+tests/test_database.py:342: in test_annotation_only_match_has_rank_zero
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________________ TestAddTag.test_returns_integer_id ______________________
+tests/test_database.py:356: in test_returns_integer_id
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+__________________ TestAddTag.test_same_name_returns_same_id ___________________
+tests/test_database.py:362: in test_same_name_returns_same_id
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_____________ TestAddTag.test_different_names_return_different_ids _____________
+tests/test_database.py:369: in test_different_names_return_different_ids
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+____________ TestAddTagToPaper.test_returns_true_on_new_association ____________
+tests/test_database.py:380: in test_returns_true_on_new_association
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+________ TestAddTagToPaper.test_returns_false_on_duplicate_association _________
+tests/test_database.py:387: in test_returns_false_on_duplicate_association
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_____________ TestRemoveTagFromPaper.test_returns_true_on_removal ______________
+tests/test_database.py:399: in test_returns_true_on_removal
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+________ TestRemoveTagFromPaper.test_returns_false_when_not_associated _________
+tests/test_database.py:407: in test_returns_false_when_not_associated
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_______________ TestGetPapersByTag.test_returns_matching_papers ________________
+tests/test_database.py:418: in test_returns_matching_papers
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_____________ TestGetPapersByTag.test_returns_empty_for_unused_tag _____________
+tests/test_database.py:428: in test_returns_empty_for_unused_tag
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+________________ TestGetTagsForPaper.test_returns_list_of_dicts ________________
+tests/test_database.py:439: in test_returns_list_of_dicts
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+__________ TestGetTagsForPaper.test_returns_empty_for_untagged_paper ___________
+tests/test_database.py:451: in test_returns_empty_for_untagged_paper
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_________________ TestGetAllTags.test_returns_empty_initially __________________
+tests/test_database.py:461: in test_returns_empty_initially
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_____________________ TestGetAllTags.test_returns_all_tags _____________________
+tests/test_database.py:466: in test_returns_all_tags
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+________________ TestGetAllTags.test_ordered_by_name_ascending _________________
+tests/test_database.py:474: in test_ordered_by_name_ascending
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+__________________ TestAddAnnotation.test_returns_integer_id ___________________
+tests/test_database.py:487: in test_returns_integer_id
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+________________ TestAddAnnotation.test_annotation_retrievable _________________
+tests/test_database.py:494: in test_annotation_retrievable
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+__________________ TestAddAnnotation.test_date_created_is_set __________________
+tests/test_database.py:505: in test_date_created_is_set
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+__________________ TestAddAnnotation.test_empty_note_accepted __________________
+tests/test_database.py:513: in test_empty_note_accepted
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+___________ TestGetAnnotationsForPaper.test_returns_empty_when_none ____________
+tests/test_database.py:525: in test_returns_empty_when_none
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+____________ TestGetAnnotationsForPaper.test_ordered_by_page_number ____________
+tests/test_database.py:531: in test_ordered_by_page_number
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________ TestUpdateAnnotation.test_returns_true_on_success _______________
+tests/test_database.py:546: in test_returns_true_on_success
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+___________ TestUpdateAnnotation.test_returns_false_for_nonexistent ____________
+tests/test_database.py:553: in test_returns_false_for_nonexistent
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+__________________ TestUpdateAnnotation.test_updates_excerpt ___________________
+tests/test_database.py:558: in test_updates_excerpt
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+____________________ TestUpdateAnnotation.test_updates_note ____________________
+tests/test_database.py:567: in test_updates_note
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+________________ TestUpdateAnnotation.test_updates_page_number _________________
+tests/test_database.py:576: in test_updates_page_number
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________ TestDeleteAnnotation.test_returns_true_on_deletion ______________
+tests/test_database.py:589: in test_returns_true_on_deletion
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+___________ TestDeleteAnnotation.test_returns_false_for_nonexistent ____________
+tests/test_database.py:596: in test_returns_false_for_nonexistent
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+____________ TestDeleteAnnotation.test_annotation_gone_after_delete ____________
+tests/test_database.py:601: in test_annotation_gone_after_delete
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+____________________ TestGetReadingQueue.test_returns_list _____________________
+tests/test_database.py:614: in test_returns_list
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_______________ TestGetReadingQueue.test_includes_unread_papers ________________
+tests/test_database.py:619: in test_includes_unread_papers
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_____________ TestGetReadingQueue.test_includes_in_progress_papers _____________
+tests/test_database.py:626: in test_includes_in_progress_papers
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+______________ TestGetReadingQueue.test_excludes_completed_papers ______________
+tests/test_database.py:634: in test_excludes_completed_papers
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+_______ TestGetReadingQueue.test_ordered_by_priority_desc_then_date_asc ________
+tests/test_database.py:642: in test_ordered_by_priority_desc_then_date_asc
+    db = DatabaseManager(str(tmp_path / "test.db"))
+E   TypeError: 'NoneType' object is not callable
+________________ TestDuplicateDetectorInit.test_can_instantiate ________________
+tests/test_duplicate_detector.py:18: in test_can_instantiate
+    dd = DuplicateDetector()
+E   TypeError: 'NoneType' object is not callable
+_____________________ TestFindDuplicates.test_returns_list _____________________
+tests/test_duplicate_detector.py:26: in test_returns_list
+    detector = DuplicateDetector()
+E   TypeError: 'NoneType' object is not callable
+___________ TestFindDuplicates.test_no_duplicates_for_unique_papers ____________
+tests/test_duplicate_detector.py:31: in test_no_duplicates_for_unique_papers
+    detector = DuplicateDetector()
+E   TypeError: 'NoneType' object is not callable
+_______________ TestFindDuplicates.test_exact_duplicates_by_hash _______________
+tests/test_duplicate_detector.py:41: in test_exact_duplicates_by_hash
+    detector = DuplicateDetector()
+E   TypeError: 'NoneType' object is not callable
+____________ TestFindDuplicates.test_near_duplicates_by_similarity _____________
+tests/test_duplicate_detector.py:52: in test_near_duplicates_by_similarity
+    detector = DuplicateDetector()
+E   TypeError: 'NoneType' object is not callable
+_______________ TestFindDuplicates.test_groups_contain_paper_ids _______________
+tests/test_duplicate_detector.py:63: in test_groups_contain_paper_ids
+    detector = DuplicateDetector()
+E   TypeError: 'NoneType' object is not callable
+____________ TestFindDuplicates.test_connected_components_grouping _____________
+tests/test_duplicate_detector.py:74: in test_connected_components_grouping
+    detector = DuplicateDetector()
+E   TypeError: 'NoneType' object is not callable
+_____________________ TestFindDuplicates.test_empty_input ______________________
+tests/test_duplicate_detector.py:86: in test_empty_input
+    detector = DuplicateDetector()
+E   TypeError: 'NoneType' object is not callable
+______________ TestFindDuplicates.test_single_paper_no_duplicates ______________
+tests/test_duplicate_detector.py:90: in test_single_paper_no_duplicates
+    detector = DuplicateDetector()
+E   TypeError: 'NoneType' object is not callable
+___________________ TestMainWindow.test_inherits_qmainwindow ___________________
+tests/test_main_window.py:31: in test_inherits_qmainwindow
+    window = MainWindow(db_path=db_path)
+E   TypeError: 'NoneType' object is not callable
+_______________________ TestMainWindow.test_window_title _______________________
+tests/test_main_window.py:37: in test_window_title
+    window = MainWindow(db_path=db_path)
+E   TypeError: 'NoneType' object is not callable
+_______________________ TestMainWindow.test_minimum_size _______________________
+tests/test_main_window.py:44: in test_minimum_size
+    window = MainWindow(db_path=db_path)
+E   TypeError: 'NoneType' object is not callable
+_______________________ TestMainWindow.test_has_sidebar ________________________
+tests/test_main_window.py:51: in test_has_sidebar
+    window = MainWindow(db_path=db_path)
+E   TypeError: 'NoneType' object is not callable
+_______________ TestMainWindow.test_sidebar_has_navigation_items _______________
+tests/test_main_window.py:58: in test_sidebar_has_navigation_items
+    window = MainWindow(db_path=db_path)
+E   TypeError: 'NoneType' object is not callable
+____________________ TestMainWindow.test_has_stacked_widget ____________________
+tests/test_main_window.py:68: in test_has_stacked_widget
+    window = MainWindow(db_path=db_path)
+E   TypeError: 'NoneType' object is not callable
+____________ TestMainWindow.test_stacked_widget_has_multiple_views _____________
+tests/test_main_window.py:75: in test_stacked_widget_has_multiple_views
+    window = MainWindow(db_path=db_path)
+E   TypeError: 'NoneType' object is not callable
+________________ TestMainWindow.test_default_db_path_parameter _________________
+tests/test_main_window.py:82: in test_default_db_path_parameter
+    w = MainWindow(db_path=db_path)
+E   TypeError: 'NoneType' object is not callable
+_______________ TestMainWindow.test_database_manager_initialized _______________
+tests/test_main_window.py:88: in test_database_manager_initialized
+    window = MainWindow(db_path=db_path)
+E   TypeError: 'NoneType' object is not callable
+___________________ TestComputeFileHash.test_returns_string ____________________
+tests/test_pdf_extractor.py:36: in test_returns_string
+    result = compute_file_hash(str(f))
+E   TypeError: 'NoneType' object is not callable
+_________________ TestComputeFileHash.test_returns_hex_digest __________________
+tests/test_pdf_extractor.py:42: in test_returns_hex_digest
+    result = compute_file_hash(str(f))
+E   TypeError: 'NoneType' object is not callable
+_______________ TestComputeFileHash.test_same_content_same_hash ________________
+tests/test_pdf_extractor.py:51: in test_same_content_same_hash
+    assert compute_file_hash(str(f1)) == compute_file_hash(str(f2))
+E   TypeError: 'NoneType' object is not callable
+__________ TestComputeFileHash.test_different_content_different_hash ___________
+tests/test_pdf_extractor.py:58: in test_different_content_different_hash
+    assert compute_file_hash(str(f1)) != compute_file_hash(str(f2))
+E   TypeError: 'NoneType' object is not callable
+________________ TestComputeFileHash.test_matches_known_sha256 _________________
+tests/test_pdf_extractor.py:65: in test_matches_known_sha256
+    assert compute_file_hash(str(f)) == expected
+E   TypeError: 'NoneType' object is not callable
+___________________ TestExtractTextFromPdf.test_returns_dict ___________________
+tests/test_pdf_extractor.py:73: in test_returns_dict
+    result = extract_text_from_pdf(pdf_path)
+E   TypeError: 'NoneType' object is not callable
+________________ TestExtractTextFromPdf.test_has_required_keys _________________
+tests/test_pdf_extractor.py:78: in test_has_required_keys
+    result = extract_text_from_pdf(pdf_path)
+E   TypeError: 'NoneType' object is not callable
+_______________ TestExtractTextFromPdf.test_full_text_is_string ________________
+tests/test_pdf_extractor.py:85: in test_full_text_is_string
+    result = extract_text_from_pdf(pdf_path)
+E   TypeError: 'NoneType' object is not callable
+________________ TestExtractTextFromPdf.test_page_texts_is_list ________________
+tests/test_pdf_extractor.py:90: in test_page_texts_is_list
+    result = extract_text_from_pdf(pdf_path)
+E   TypeError: 'NoneType' object is not callable
+_______ TestExtractTextFromPdf.test_num_pages_matches_page_texts_length ________
+tests/test_pdf_extractor.py:95: in test_num_pages_matches_page_texts_length
+    result = extract_text_from_pdf(pdf_path)
+E   TypeError: 'NoneType' object is not callable
+______________ TestExtractTextFromPdf.test_extracts_text_content _______________
+tests/test_pdf_extractor.py:100: in test_extracts_text_content
+    result = extract_text_from_pdf(pdf_path)
+E   TypeError: 'NoneType' object is not callable
+________________ TestExtractTextFromPdf.test_correct_page_count ________________
+tests/test_pdf_extractor.py:105: in test_correct_page_count
+    result = extract_text_from_pdf(pdf_path)
+E   TypeError: 'NoneType' object is not callable
+_______________ TestGenerateLiteratureReview.test_returns_string _______________
+tests/test_review_generator.py:35: in test_returns_string
+    result = generate_literature_review(papers, annotations, {}, path)
+E   TypeError: 'NoneType' object is not callable
+________________ TestGenerateLiteratureReview.test_writes_file _________________
+tests/test_review_generator.py:40: in test_writes_file
+    generate_literature_review(papers, annotations, {}, path)
+E   TypeError: 'NoneType' object is not callable
+________ TestGenerateLiteratureReview.test_file_content_matches_return _________
+tests/test_review_generator.py:45: in test_file_content_matches_return
+    result = generate_literature_review(papers, annotations, {}, path)
+E   TypeError: 'NoneType' object is not callable
+___ TestGenerateLiteratureReview.test_untagged_papers_under_untagged_heading ___
+tests/test_review_generator.py:52: in test_untagged_papers_under_untagged_heading
+    result = generate_literature_review(papers, annotations, {}, path)
+E   TypeError: 'NoneType' object is not callable
+______ TestGenerateLiteratureReview.test_tagged_papers_under_tag_heading _______
+tests/test_review_generator.py:58: in test_tagged_papers_under_tag_heading
+    result = generate_literature_review(papers, annotations, tags, path)
+E   TypeError: 'NoneType' object is not callable
+_ TestGenerateLiteratureReview.test_multi_tagged_paper_appears_in_each_section _
+tests/test_review_generator.py:66: in test_multi_tagged_paper_appears_in_each_section
+    result = generate_literature_review(papers, annotations, tags, path)
+E   TypeError: 'NoneType' object is not callable
+__ TestGenerateLiteratureReview.test_annotations_sorted_by_year_within_group ___
+tests/test_review_generator.py:75: in test_annotations_sorted_by_year_within_group
+    result = generate_literature_review(papers, annotations, tags, path)
+E   TypeError: 'NoneType' object is not callable
+_ TestGenerateLiteratureReview.test_bullet_format_contains_excerpt_author_year_page _
+tests/test_review_generator.py:84: in test_bullet_format_contains_excerpt_author_year_page
+    result = generate_literature_review(papers, annotations, {}, path)
+E   TypeError: 'NoneType' object is not callable
+_________ TestGenerateLiteratureReview.test_markdown_headings_present __________
+tests/test_review_generator.py:94: in test_markdown_headings_present
+    result = generate_literature_review(papers, annotations, tags, path)
+E   TypeError: 'NoneType' object is not callable
+_____________ TestGenerateLiteratureReview.test_empty_annotations ______________
+tests/test_review_generator.py:99: in test_empty_annotations
+    result = generate_literature_review(papers, [], {}, path)
+E   TypeError: 'NoneType' object is not callable
+_________ TestGenerateLiteratureReview.test_note_included_when_present _________
+tests/test_review_generator.py:104: in test_note_included_when_present
+    result = generate_literature_review(papers, annotations, {}, path)
+E   TypeError: 'NoneType' object is not callable
+_____________ TestGenerateLiteratureReview.test_empty_note_handled _____________
+tests/test_review_generator.py:111: in test_empty_note_handled
+    result = generate_literature_review(papers, annotations, {}, path)
+E   TypeError: 'NoneType' object is not callable
+________________ TestTopicClustererInit.test_default_n_clusters ________________
+tests/test_topic_clustering.py:31: in test_default_n_clusters
+    tc = TopicClusterer()
+E   TypeError: 'NoneType' object is not callable
+________________ TestTopicClustererInit.test_custom_n_clusters _________________
+tests/test_topic_clustering.py:35: in test_custom_n_clusters
+    tc = TopicClusterer(n_clusters=3)
+E   TypeError: 'NoneType' object is not callable
+__________________________ TestFit.test_returns_dict ___________________________
+tests/test_topic_clustering.py:43: in test_returns_dict
+    tc = TopicClusterer(n_clusters=2)
+E   TypeError: 'NoneType' object is not callable
+_______________________ TestFit.test_all_papers_assigned _______________________
+tests/test_topic_clustering.py:48: in test_all_papers_assigned
+    tc = TopicClusterer(n_clusters=2)
+E   TypeError: 'NoneType' object is not callable
+____________________ TestFit.test_cluster_ids_are_integers _____________________
+tests/test_topic_clustering.py:57: in test_cluster_ids_are_integers
+    tc = TopicClusterer(n_clusters=2)
+E   TypeError: 'NoneType' object is not callable
+_______________________ TestFit.test_paper_ids_in_lists ________________________
+tests/test_topic_clustering.py:63: in test_paper_ids_in_lists
+    tc = TopicClusterer(n_clusters=2)
+E   TypeError: 'NoneType' object is not callable
+_______________________ TestFit.test_number_of_clusters ________________________
+tests/test_topic_clustering.py:69: in test_number_of_clusters
+    tc = TopicClusterer(n_clusters=3)
+E   TypeError: 'NoneType' object is not callable
+________________ TestGetClusterKeywords.test_raises_before_fit _________________
+tests/test_topic_clustering.py:78: in test_raises_before_fit
+    tc = TopicClusterer(n_clusters=2)
+E   TypeError: 'NoneType' object is not callable
+_____________ TestGetClusterKeywords.test_returns_list_of_strings ______________
+tests/test_topic_clustering.py:83: in test_returns_list_of_strings
+    tc = TopicClusterer(n_clusters=2)
+E   TypeError: 'NoneType' object is not callable
+______________ TestGetClusterKeywords.test_returns_five_keywords _______________
+tests/test_topic_clustering.py:90: in test_returns_five_keywords
+    tc = TopicClusterer(n_clusters=2)
+E   TypeError: 'NoneType' object is not callable
+_________ TestGetClusterKeywords.test_keywords_differ_between_clusters _________
+tests/test_topic_clustering.py:96: in test_keywords_differ_between_clusters
+    tc = TopicClusterer(n_clusters=2)
+E   TypeError: 'NoneType' object is not callable
+=========================== short test summary info ============================
+FAILED tests/test_bibliography.py::TestBibliographyFormatterInit::test_can_instantiate
+FAILED tests/test_bibliography.py::TestFormat::test_apa_contains_authors_year_title_journal
+FAILED tests/test_bibliography.py::TestFormat::test_mla_contains_authors_title_journal_year
+FAILED tests/test_bibliography.py::TestFormat::test_ieee_contains_number_authors_title_journal_year
+FAILED tests/test_bibliography.py::TestFormat::test_ieee_default_number_is_1
+FAILED tests/test_bibliography.py::TestFormat::test_returns_string - TypeErro...
+FAILED tests/test_bibliography.py::TestFormat::test_apa_format_structure - Ty...
+FAILED tests/test_bibliography.py::TestFormat::test_mla_title_in_quotes - Typ...
+FAILED tests/test_bibliography.py::TestFormat::test_ieee_title_in_quotes - Ty...
+FAILED tests/test_bibliography.py::TestExportBibliography::test_writes_file
+FAILED tests/test_bibliography.py::TestExportBibliography::test_returns_string
+FAILED tests/test_bibliography.py::TestExportBibliography::test_file_content_matches_return_value
+FAILED tests/test_bibliography.py::TestExportBibliography::test_multiple_papers_produce_multiple_lines
+FAILED tests/test_bibliography.py::TestExportBibliography::test_ieee_sequential_numbering
+FAILED tests/test_citation_network.py::TestCitationNetworkInit::test_builds_without_error
+FAILED tests/test_citation_network.py::TestCitationNetworkInit::test_single_paper
+FAILED tests/test_citation_network.py::TestGetGraph::test_returns_digraph - T...
+FAILED tests/test_citation_network.py::TestGetGraph::test_nodes_are_paper_ids
+FAILED tests/test_citation_network.py::TestGetGraph::test_nodes_have_label_attribute
+FAILED tests/test_citation_network.py::TestGetGraph::test_label_is_truncated_to_30_chars
+FAILED tests/test_citation_network.py::TestGetGraph::test_citation_edge_created_when_title_in_text
+FAILED tests/test_citation_network.py::TestGetGraph::test_no_self_citation_edge
+FAILED tests/test_citation_network.py::TestGetGraph::test_no_edge_when_titles_unrelated
+FAILED tests/test_citation_network.py::TestGetCitationsForPaper::test_returns_dict_with_cites_and_cited_by
+FAILED tests/test_citation_network.py::TestGetCitationsForPaper::test_cites_is_list
+FAILED tests/test_citation_network.py::TestGetCitationsForPaper::test_cited_by_is_list
+FAILED tests/test_citation_network.py::TestGetCitationsForPaper::test_citation_reflected_in_results
+FAILED tests/test_database.py::TestDatabaseManagerInit::test_creates_papers_table
+FAILED tests/test_database.py::TestDatabaseManagerInit::test_creates_tags_table
+FAILED tests/test_database.py::TestDatabaseManagerInit::test_creates_paper_tags_table
+FAILED tests/test_database.py::TestDatabaseManagerInit::test_creates_annotations_table
+FAILED tests/test_database.py::TestDatabaseManagerInit::test_creates_fts_table
+FAILED tests/test_database.py::TestDatabaseManagerInit::test_accepts_db_path_string
+FAILED tests/test_database.py::TestAddPaper::test_returns_integer_id - TypeEr...
+FAILED tests/test_database.py::TestAddPaper::test_paper_retrievable_after_add
+FAILED tests/test_database.py::TestAddPaper::test_date_added_is_set - TypeErr...
+FAILED tests/test_database.py::TestAddPaper::test_default_reading_status_is_unread
+FAILED tests/test_database.py::TestAddPaper::test_default_priority_is_zero - ...
+FAILED tests/test_database.py::TestAddPaper::test_multiple_papers_get_unique_ids
+FAILED tests/test_database.py::TestGetPaper::test_returns_dict_for_existing_paper
+FAILED tests/test_database.py::TestGetPaper::test_returns_none_for_nonexistent_paper
+FAILED tests/test_database.py::TestGetPaper::test_paper_dict_has_expected_keys
+FAILED tests/test_database.py::TestGetAllPapers::test_returns_list - TypeErro...
+FAILED tests/test_database.py::TestGetAllPapers::test_empty_db_returns_empty_list
+FAILED tests/test_database.py::TestGetAllPapers::test_returns_all_inserted_papers
+FAILED tests/test_database.py::TestGetAllPapers::test_ordered_by_date_added_descending
+FAILED tests/test_database.py::TestUpdatePaper::test_returns_true_on_success
+FAILED tests/test_database.py::TestUpdatePaper::test_returns_false_for_nonexistent
+FAILED tests/test_database.py::TestUpdatePaper::test_updates_title - TypeErro...
+FAILED tests/test_database.py::TestUpdatePaper::test_updates_reading_status
+FAILED tests/test_database.py::TestUpdatePaper::test_updates_priority - TypeE...
+FAILED tests/test_database.py::TestUpdatePaper::test_updates_multiple_fields
+FAILED tests/test_database.py::TestUpdatePaper::test_fts_updated_after_title_change
+FAILED tests/test_database.py::TestDeletePaper::test_returns_true_on_deletion
+FAILED tests/test_database.py::TestDeletePaper::test_returns_false_for_nonexistent
+FAILED tests/test_database.py::TestDeletePaper::test_paper_not_retrievable_after_delete
+FAILED tests/test_database.py::TestDeletePaper::test_deletes_associated_annotations
+FAILED tests/test_database.py::TestDeletePaper::test_deletes_associated_tag_links
+FAILED tests/test_database.py::TestSearchPapers::test_returns_list - TypeErro...
+FAILED tests/test_database.py::TestSearchPapers::test_finds_paper_by_title_keyword
+FAILED tests/test_database.py::TestSearchPapers::test_finds_paper_by_fulltext_keyword
+FAILED tests/test_database.py::TestSearchPapers::test_result_has_required_keys
+FAILED tests/test_database.py::TestSearchPapers::test_no_results_for_unrelated_query
+FAILED tests/test_database.py::TestSearchPapers::test_annotation_search_finds_paper
+FAILED tests/test_database.py::TestSearchPapers::test_deduplicates_fts_and_annotation_matches
+FAILED tests/test_database.py::TestSearchPapers::test_annotation_only_match_has_rank_zero
+FAILED tests/test_database.py::TestAddTag::test_returns_integer_id - TypeErro...
+FAILED tests/test_database.py::TestAddTag::test_same_name_returns_same_id - T...
+FAILED tests/test_database.py::TestAddTag::test_different_names_return_different_ids
+FAILED tests/test_database.py::TestAddTagToPaper::test_returns_true_on_new_association
+FAILED tests/test_database.py::TestAddTagToPaper::test_returns_false_on_duplicate_association
+FAILED tests/test_database.py::TestRemoveTagFromPaper::test_returns_true_on_removal
+FAILED tests/test_database.py::TestRemoveTagFromPaper::test_returns_false_when_not_associated
+FAILED tests/test_database.py::TestGetPapersByTag::test_returns_matching_papers
+FAILED tests/test_database.py::TestGetPapersByTag::test_returns_empty_for_unused_tag
+FAILED tests/test_database.py::TestGetTagsForPaper::test_returns_list_of_dicts
+FAILED tests/test_database.py::TestGetTagsForPaper::test_returns_empty_for_untagged_paper
+FAILED tests/test_database.py::TestGetAllTags::test_returns_empty_initially
+FAILED tests/test_database.py::TestGetAllTags::test_returns_all_tags - TypeEr...
+FAILED tests/test_database.py::TestGetAllTags::test_ordered_by_name_ascending
+FAILED tests/test_database.py::TestAddAnnotation::test_returns_integer_id - T...
+FAILED tests/test_database.py::TestAddAnnotation::test_annotation_retrievable
+FAILED tests/test_database.py::TestAddAnnotation::test_date_created_is_set - ...
+FAILED tests/test_database.py::TestAddAnnotation::test_empty_note_accepted - ...
+FAILED tests/test_database.py::TestGetAnnotationsForPaper::test_returns_empty_when_none
+FAILED tests/test_database.py::TestGetAnnotationsForPaper::test_ordered_by_page_number
+FAILED tests/test_database.py::TestUpdateAnnotation::test_returns_true_on_success
+FAILED tests/test_database.py::TestUpdateAnnotation::test_returns_false_for_nonexistent
+FAILED tests/test_database.py::TestUpdateAnnotation::test_updates_excerpt - T...
+FAILED tests/test_database.py::TestUpdateAnnotation::test_updates_note - Type...
+FAILED tests/test_database.py::TestUpdateAnnotation::test_updates_page_number
+FAILED tests/test_database.py::TestDeleteAnnotation::test_returns_true_on_deletion
+FAILED tests/test_database.py::TestDeleteAnnotation::test_returns_false_for_nonexistent
+FAILED tests/test_database.py::TestDeleteAnnotation::test_annotation_gone_after_delete
+FAILED tests/test_database.py::TestGetReadingQueue::test_returns_list - TypeE...
+FAILED tests/test_database.py::TestGetReadingQueue::test_includes_unread_papers
+FAILED tests/test_database.py::TestGetReadingQueue::test_includes_in_progress_papers
+FAILED tests/test_database.py::TestGetReadingQueue::test_excludes_completed_papers
+FAILED tests/test_database.py::TestGetReadingQueue::test_ordered_by_priority_desc_then_date_asc
+FAILED tests/test_duplicate_detector.py::TestDuplicateDetectorInit::test_can_instantiate
+FAILED tests/test_duplicate_detector.py::TestFindDuplicates::test_returns_list
+FAILED tests/test_duplicate_detector.py::TestFindDuplicates::test_no_duplicates_for_unique_papers
+FAILED tests/test_duplicate_detector.py::TestFindDuplicates::test_exact_duplicates_by_hash
+FAILED tests/test_duplicate_detector.py::TestFindDuplicates::test_near_duplicates_by_similarity
+FAILED tests/test_duplicate_detector.py::TestFindDuplicates::test_groups_contain_paper_ids
+FAILED tests/test_duplicate_detector.py::TestFindDuplicates::test_connected_components_grouping
+FAILED tests/test_duplicate_detector.py::TestFindDuplicates::test_empty_input
+FAILED tests/test_duplicate_detector.py::TestFindDuplicates::test_single_paper_no_duplicates
+FAILED tests/test_main_window.py::TestMainWindow::test_inherits_qmainwindow
+FAILED tests/test_main_window.py::TestMainWindow::test_window_title - TypeErr...
+FAILED tests/test_main_window.py::TestMainWindow::test_minimum_size - TypeErr...
+FAILED tests/test_main_window.py::TestMainWindow::test_has_sidebar - TypeErro...
+FAILED tests/test_main_window.py::TestMainWindow::test_sidebar_has_navigation_items
+FAILED tests/test_main_window.py::TestMainWindow::test_has_stacked_widget - T...
+FAILED tests/test_main_window.py::TestMainWindow::test_stacked_widget_has_multiple_views
+FAILED tests/test_main_window.py::TestMainWindow::test_default_db_path_parameter
+FAILED tests/test_main_window.py::TestMainWindow::test_database_manager_initialized
+FAILED tests/test_pdf_extractor.py::TestComputeFileHash::test_returns_string
+FAILED tests/test_pdf_extractor.py::TestComputeFileHash::test_returns_hex_digest
+FAILED tests/test_pdf_extractor.py::TestComputeFileHash::test_same_content_same_hash
+FAILED tests/test_pdf_extractor.py::TestComputeFileHash::test_different_content_different_hash
+FAILED tests/test_pdf_extractor.py::TestComputeFileHash::test_matches_known_sha256
+FAILED tests/test_pdf_extractor.py::TestExtractTextFromPdf::test_returns_dict
+FAILED tests/test_pdf_extractor.py::TestExtractTextFromPdf::test_has_required_keys
+FAILED tests/test_pdf_extractor.py::TestExtractTextFromPdf::test_full_text_is_string
+FAILED tests/test_pdf_extractor.py::TestExtractTextFromPdf::test_page_texts_is_list
+FAILED tests/test_pdf_extractor.py::TestExtractTextFromPdf::test_num_pages_matches_page_texts_length
+FAILED tests/test_pdf_extractor.py::TestExtractTextFromPdf::test_extracts_text_content
+FAILED tests/test_pdf_extractor.py::TestExtractTextFromPdf::test_correct_page_count
+FAILED tests/test_review_generator.py::TestGenerateLiteratureReview::test_returns_string
+FAILED tests/test_review_generator.py::TestGenerateLiteratureReview::test_writes_file
+FAILED tests/test_review_generator.py::TestGenerateLiteratureReview::test_file_content_matches_return
+FAILED tests/test_review_generator.py::TestGenerateLiteratureReview::test_untagged_papers_under_untagged_heading
+FAILED tests/test_review_generator.py::TestGenerateLiteratureReview::test_tagged_papers_under_tag_heading
+FAILED tests/test_review_generator.py::TestGenerateLiteratureReview::test_multi_tagged_paper_appears_in_each_section
+FAILED tests/test_review_generator.py::TestGenerateLiteratureReview::test_annotations_sorted_by_year_within_group
+FAILED tests/test_review_generator.py::TestGenerateLiteratureReview::test_bullet_format_contains_excerpt_author_year_page
+FAILED tests/test_review_generator.py::TestGenerateLiteratureReview::test_markdown_headings_present
+FAILED tests/test_review_generator.py::TestGenerateLiteratureReview::test_empty_annotations
+FAILED tests/test_review_generator.py::TestGenerateLiteratureReview::test_note_included_when_present
+FAILED tests/test_review_generator.py::TestGenerateLiteratureReview::test_empty_note_handled
+FAILED tests/test_topic_clustering.py::TestTopicClustererInit::test_default_n_clusters
+FAILED tests/test_topic_clustering.py::TestTopicClustererInit::test_custom_n_clusters
+FAILED tests/test_topic_clustering.py::TestFit::test_returns_dict - TypeError...
+FAILED tests/test_topic_clustering.py::TestFit::test_all_papers_assigned - Ty...
+FAILED tests/test_topic_clustering.py::TestFit::test_cluster_ids_are_integers
+FAILED tests/test_topic_clustering.py::TestFit::test_paper_ids_in_lists - Typ...
+FAILED tests/test_topic_clustering.py::TestFit::test_number_of_clusters - Typ...
+FAILED tests/test_topic_clustering.py::TestGetClusterKeywords::test_raises_before_fit
+FAILED tests/test_topic_clustering.py::TestGetClusterKeywords::test_returns_list_of_strings
+FAILED tests/test_topic_clustering.py::TestGetClusterKeywords::test_returns_five_keywords
+FAILED tests/test_topic_clustering.py::TestGetClusterKeywords::test_keywords_differ_between_clusters
+============================= 152 failed in 1.95s ==============================

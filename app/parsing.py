@@ -25,8 +25,8 @@ class TestResult:
 
 def parse_test_output(stdout_content: str, stderr_content: str) -> List[TestResult]:
     """
-    Parse pytest -v output lines of the form:
-        tests/test_foo.py::TestClass::test_method PASSED  [ XX%]
+    Parse pytest -v output and extract test results.
+    Preserves actual statuses: PASSED, FAILED, SKIPPED, ERROR.
     """
     import re
 
@@ -34,34 +34,38 @@ def parse_test_output(stdout_content: str, stderr_content: str) -> List[TestResu
     seen = {}
     combined = stdout_content + "\n" + stderr_content
 
-    trailing_status_pattern = re.compile(
-        r"^(tests/.+?)\s+(PASSED|FAILED|ERROR|SKIPPED)",
+    # Pattern 1: standard pytest -v line
+    # e.g. tests/test_foo.py::TestClass::test_method PASSED [ 10%]
+    trailing = re.compile(
+        r'^(tests/\S+::\S+)\s+(PASSED|FAILED|ERROR|SKIPPED)',
         re.MULTILINE,
     )
 
-    leading_status_pattern = re.compile(
-        r"^(PASSED|FAILED|ERROR|SKIPPED)\s+(tests/.+?)(?:\s+-.*)?$",
+    for match in trailing.finditer(combined):
+        test_name = match.group(1).strip()
+        status_str = match.group(2)
+        seen[test_name] = status_str
+
+    # Pattern 2: summary lines
+    # e.g. FAILED tests/test_foo.py::TestClass::test_method - reason
+    leading = re.compile(
+        r'^(PASSED|FAILED|ERROR|SKIPPED)\s+(tests/\S+::\S+)',
         re.MULTILINE,
     )
 
-    def normalize_status(status_str: str) -> TestStatus:
-        if status_str in ("ERROR", "SKIPPED"):
-            status_str = "FAILED"
-        return TestStatus[status_str]
+    for match in leading.finditer(combined):
+        test_name = match.group(2).strip().rstrip(' -')
+        status_str = match.group(1)
+        if test_name not in seen:
+            seen[test_name] = status_str
 
-    for pattern, name_group, status_group in (
-        (trailing_status_pattern, 1, 2),
-        (leading_status_pattern, 2, 1),
-    ):
-        for match in pattern.finditer(combined):
-            test_name = match.group(name_group).strip()
-            status = normalize_status(match.group(status_group))
-            seen[test_name] = status
-
-    for test_name, status in seen.items():
+    # Build results with actual statuses
+    for test_name, status_str in seen.items():
+        status = TestStatus[status_str]
         results.append(TestResult(name=test_name, status=status))
 
     return results
+
 ### Implement the parsing logic above ###
 ### DO NOT MODIFY THE CODE BELOW ###
 
